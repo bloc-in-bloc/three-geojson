@@ -184,7 +184,7 @@ export class GeoJSONLoader {
 					...getBase( object ),
 					feature,
 					data: object.coordinates,
-					dimension: getDimension( object.coordinates[ 0 ] ),
+					dimension: getDimension( object.coordinates?.[ 0 ] ),
 				};
 
 			}
@@ -195,7 +195,7 @@ export class GeoJSONLoader {
 					...getBase( object ),
 					feature,
 					data: [ object.coordinates ],
-					dimension: getDimension( object.coordinates[ 0 ] ),
+					dimension: getDimension( object.coordinates?.[ 0 ] ),
 
 					getLineObject,
 				};
@@ -208,7 +208,7 @@ export class GeoJSONLoader {
 					...getBase( object ),
 					feature,
 					data: object.coordinates,
-					dimension: getDimension( object.coordinates[ 0 ][ 0 ] ),
+					dimension: getDimension( object.coordinates?.[ 0 ]?.[ 0 ] ),
 
 					getLineObject,
 				};
@@ -221,7 +221,7 @@ export class GeoJSONLoader {
 					...getBase( object ),
 					feature,
 					data: [ object.coordinates ],
-					dimension: getDimension( object.coordinates[ 0 ][ 0 ] ),
+					dimension: getDimension( object.coordinates?.[ 0 ]?.[ 0 ] ),
 
 					getLineObject: getPolygonLineObject,
 					getMeshObject: getPolygonMeshObject,
@@ -235,7 +235,7 @@ export class GeoJSONLoader {
 					...getBase( object ),
 					feature,
 					data: object.coordinates,
-					dimension: getDimension( object.coordinates[ 0 ][ 0 ][ 0 ] ),
+					dimension: getDimension( object.coordinates?.[ 0 ]?.[ 0 ]?.[ 0 ] ),
 
 					getLineObject: getPolygonLineObject,
 					getMeshObject: getPolygonMeshObject,
